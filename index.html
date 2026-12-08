@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfinMaster — jornada operacional | Agropecuária Lagoa do João</title>
+<style>
+:root{--verde:#1E3D2B;--verde2:#2F5D42;--pasto:#B47400;--lic:#1F4E79;--cinza:#F5F5F5;--linha:#DFE5DF;--texto:#16211A;--fraco:#6B7A6F;--bg:#FBFAF7;--card:#FFFFFF;--sombra:0 1px 2px rgba(18,48,31,.06),0 8px 24px rgba(18,48,31,.06)}
+html[data-tema="escuro"]{--cinza:#16211A;--linha:#2A3B31;--texto:#E8EFE9;--fraco:#93A79A;--bg:#0E1A13;--card:#152219;--sombra:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--texto);font:16px/1.55 Arial,Helvetica,sans-serif;transition:background .3s,color .3s}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+.hero{background:radial-gradient(120% 140% at 12% 0%,#2F5D42 0%,#1E3D2B 45%,#12301F 100%);color:#fff;padding:34px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:auto -10% -60% -10%;height:220px;background:radial-gradient(50% 100% at 50% 0%,rgba(255,255,255,.10),transparent 70%);pointer-events:none}
+.hero .wrap{padding-bottom:0}
+.marca{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.marca b{color:#fff;letter-spacing:.16em}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.1;margin:14px 0 6px;letter-spacing:-.01em}
+.sub{color:rgba(255,255,255,.78);max-width:640px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.kpi b{font-size:22px;display:block;margin-top:2px}
+.kpi small{color:rgba(255,255,255,.6);font-size:12px}
+.tema{position:absolute;top:22px;right:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.tema:hover{background:rgba(255,255,255,.2)}
+.trilhas{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.trilha{border:1px solid var(--linha);background:var(--card);color:var(--texto);border-radius:999px;padding:10px 18px;font:600 14px Arial;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.2s}
+.trilha i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.5}
+.trilha[aria-selected="true"]{color:#fff;border-color:transparent}
+.trilha[aria-selected="true"] i{background:#fff;opacity:1}
+.trilha[data-t="conf"][aria-selected="true"]{background:linear-gradient(135deg,#2F5D42,#1E3D2B)}
+.trilha[data-t="pasto"][aria-selected="true"]{background:linear-gradient(135deg,#D99A2B,#A66900)}
+.trilha[data-t="lic"][aria-selected="true"]{background:linear-gradient(135deg,#2F6D9E,#1B4468)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra)}
+.painel-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.painel-grid{grid-template-columns:1fr}}
+svg.fluxo{width:100%;height:auto;display:block}
+.no{cursor:pointer}
+.no rect{transition:fill .2s,stroke .2s}
+.no:hover rect{filter:brightness(1.03)}
+.no text{pointer-events:none}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--fraco);margin-top:10px}
+.det{padding:18px}
+.det h3{margin:0 0 4px;font-size:17px}
+.det .et{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fraco)}
+dl{margin:14px 0 0}
+dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fraco);margin-top:12px}
+dd{margin:3px 0 0}
+.det .tag{display:inline-block;margin-top:14px;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--cinza);color:var(--texto)}
+h2{font-size:19px;margin:34px 0 12px;letter-spacing:-.01em}
+.tabela{width:100%;border-collapse:collapse;font-size:14px}
+.tabela th{background:var(--verde);color:#fff;text-align:left;padding:10px 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tabela td{padding:9px 12px;border-bottom:1px solid var(--linha)}
+.tabela tr:nth-child(even) td{background:var(--cinza)}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.auto .card{padding:14px 16px}
+.auto b{display:block;font-size:14px;margin-bottom:4px}
+.auto p{margin:0;font-size:13px;color:var(--fraco)}
+.auto .selo{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:3px 8px;border-radius:999px;display:inline-block;margin-bottom:8px}
+.rodape{margin-top:34px;font-size:12px;color:var(--fraco);border-top:1px solid var(--linha);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button class="tema" id="btnTema" type="button">Tema escuro</button>
+  <div class="wrap">
+    <div class="marca"><b>AGROPECUÁRIA LAGOA DO JOÃO</b> · CONFINMASTER</div>
+    <h1>Do boi comprado ao boi vendido,<br>e o que a lei exige no caminho</h1>
+    <p class="sub">A jornada completa em três trilhas: confinamento, pasto e homologações. Clique em qualquer etapa para ver quem faz, quanto custa e o que o sistema controla sozinho.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Cabeças</span><b>302</b><small>6 lotes de confinamento</small></div>
+      <div class="kpi"><span>Peso médio</span><b>532,8</b><small>kg por cabeça</small></div>
+      <div class="kpi"><span>Custo da dieta</span><b>R$ 12,26</b><small>por cabeça por dia</small></div>
+      <div class="kpi"><span>Ciclo</span><b>90</b><small>dias até o abate</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="trilhas" role="tablist" aria-label="Trilhas do processo">
+    <button class="trilha" role="tab" data-t="conf" aria-selected="true"><i></i>1 · Confinamento</button>
+    <button class="trilha" role="tab" data-t="pasto" aria-selected="false"><i></i>2 · Pasto</button>
+    <button class="trilha" role="tab" data-t="lic" aria-selected="false"><i></i>3 · Homologações e licenças</button>
+  </div>
+
+  <div class="painel-grid">
+    <div class="card" style="padding:16px 16px 10px">
+      <svg class="fluxo" id="fluxo" viewBox="0 0 1000 300" role="img" aria-label="Fluxo das etapas"></svg>
+      <div class="legenda"><span>Clique em uma etapa para abrir o detalhe</span><span>Setas indicam a ordem</span><span>Tab e Enter também funcionam</span></div>
+    </div>
+    <div class="card det" id="det"></div>
+  </div>
+
+  <h2 id="titTab">Etapas da trilha</h2>
+  <div class="card" style="padding:6px;overflow:auto"><table class="tabela" id="tab"></table></div>
+
+  <h2>O que o sistema controla sozinho</h2>
+  <div class="auto" id="autos"></div>
+
+
+  <h2>Relatórios, avisos e frequências</h2>
+  <div class="card" style="padding:6px;overflow:auto">
+    <table class="tabela">
+      <thead><tr><th>Item</th><th>O que entrega</th><th>Frequência</th></tr></thead>
+      <tbody>
+        <tr><td>Relatório geral dos lotes</td><td>Situação de todos os lotes, pesagens, arrobas e parecer</td><td>Sob demanda</td></tr>
+        <tr><td>Resumo de pesagem</td><td>Peso por lote, GMD da janela e custo por arroba ganha</td><td>A cada pesagem</td></tr>
+        <tr><td>Nutrição por dieta</td><td>Consumo e custo por versão de dieta, agregado por semana</td><td>Semanal</td></tr>
+        <tr><td>Sanidade</td><td>Aplicações, doses, carência e custo por lote</td><td>A cada aplicação</td></tr>
+        <tr><td>Ficha de pesagem com brinco</td><td>Índice, brinco e peso por animal, para o curral</td><td>Em cada pesagem</td></tr>
+        <tr><td>Aviso de consumo</td><td>Queda de consumo dois dias seguidos marca o lote</td><td>Diário</td></tr>
+        <tr><td>Resumo de nutrição e de trocas</td><td>O que foi fornecido e o que mudou de área</td><td>Diário</td></tr>
+        <tr><td>Alerta pluviométrico</td><td>Chuva fora da faixa, por pluviômetro</td><td>Diário, 6h30</td></tr>
+        <tr><td>Vencimento de CDL e ART</td><td>Aviso antes do prazo da licença e da responsabilidade técnica</td><td>30 dias antes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota">Os avisos por WhatsApp estão pausados desde 26/11/2026, a pedido do Nilton. As frequências acima são as configuradas e voltam a valer quando ele reativar.</div>
+  <div class="rodape"><span>Agropecuária Lagoa do João · ConfinMaster</span><span>Dados de 08/12/2026 · arroba de 30 kg</span></div>
+</div>
+
+<script>
+var TRILHAS = {
+  conf: { nome:'Confinamento', cor:'#2F5D42', etapas:[
+    {t:'Compra e negociação', r:'302 cabeças, macho, 2,5 anos', tag:'D-30',
+     quem:'Gestão e cliente', quanto:'Arroba a R$ 350,00. Cada boi vale cerca de R$ 6.045.',
+     crit:'Peso de entrada acima de 480 kg e sanidade comprovada na origem.',
+     auto:'O sistema calcula o valor do lote e o custo por arroba ganha depois da primeira pesagem.'},
+    {t:'GTA de entrada', r:'Guia de trânsito animal', tag:'D-1',
+     quem:'Escritório e órgão de defesa', quanto:'R$ 4,41 por cabeça, cerca de R$ 1.332 no lote todo.',
+     crit:'Sem GTA o caminhão não anda. Rebanho da origem precisa estar em dia.',
+     auto:'A data da GTA entra no dossiê do lote e vira anexo do relatório.'},
+    {t:'Chegada, brincagem e pesagem', r:'Brinco, pour-on e peso de entrada', tag:'D0',
+     quem:'Vaqueiros, operador de balança e veterinário', quanto:'Brinco em faixa por lote, pour-on na dose por kg e 518,2 kg por cabeça no Lote 1.',
+     crit:'Todo animal brincado, pesado e com pour-on no mesmo dia. Animal sem brinco não fecha o lote.',
+     auto:'O brinco vira a chave do animal: pesagem, sanidade e GMD passam a ser por indivíduo, com trava de duplicidade.'},
+    {t:'Adaptação pré-confinamento', r:'Dias de piquete antes de entrar', tag:'D1 a D15',
+     quem:'Nutricionista, vaqueiro e tratorista', quanto:'15 dias em piquete de adaptação, com volumoso à vontade e concentrado subindo aos poucos.',
+     crit:'Serve para baixar o efeito rebote: o animal chega estressado do transporte e perde consumo. Só entra no confinamento quando volta a comer e as fezes estão firmes.',
+     auto:'O sistema registra o peso de entrada e o peso no fim da adaptação, e mede o rebote em kg por cabeça.'},
+    {t:'Entrada no confinamento', r:'Lote fechado e dieta final', tag:'D16',
+     quem:'Supervisor de pátio', quanto:'302 cabeças em 6 lotes, 50 a 51 por lote.',
+     crit:'Animal adaptado, brincado e pesado. Lote fechado não recebe animal novo no meio do ciclo.',
+     auto:'A data de entrada trava o ciclo de 90 dias e o cálculo de dias de cocho por lote.'},
+    {t:'Nutrição diária', r:'3,5 kg silagem + 5,5 kg Max Beef', tag:'D16 a D90',
+     quem:'Operador de mistura', quanto:'R$ 12,26 por cabeça por dia. No lote de 50, R$ 613 por dia.',
+     crit:'Peso e mistura conferidos todo dia, com registro por lote.',
+     auto:'O consumo é lançado por lote e o custo por arroba ganha é recalculado.'},
+    {t:'Sanidade', r:'Anabolic e Ivermectina', tag:'D1 e D45',
+     quem:'Veterinário e vaqueiro', quanto:'R$ 0,462 por ml de Anabolic e R$ 0,37 de Ivermectina.',
+     crit:'Só nos lotes de confinamento. Lote de pasto não recebe medicação.',
+     auto:'O sistema bloqueia lançamento de medicação em lote de pasto e conta a carência.'},
+    {t:'Pesagens e GMD', r:'Ganho por animal', tag:'D30, D60 e D90',
+     quem:'Operador de balança e gestão', quanto:'GMD calculado pelos dias entre pesagens, agora por brinco.',
+     crit:'Meta de 1,5 kg por dia. Abaixo de 1,0 acende alerta.',
+     auto:'Com brinco individual, o GMD passa a ser por animal, não por média de lote.'},
+    {t:'Ponto ótimo e venda', r:'Quando vale tirar o boi', tag:'D90',
+     quem:'Gestão e frigorífico', quanto:'Custo de manter no cocho contra o ganho diário.',
+     crit:'Quando o ganho não paga a dieta, é hora de vender.',
+     auto:'O sistema projeta o dia em que o boi deixa de pagar o próprio alimento.'}
+  ]},
+  pasto: { nome:'Pasto', cor:'#B47400', etapas:[
+    {t:'Formação e lotação', r:'Usina Lourdes com 296 cabeças', tag:'contínuo',
+     quem:'Marcos, pecuária', quanto:'Sem peso de entrada. O lote entra sem linha de base.',
+     crit:'Lotação dentro da capacidade da área, sem degradar o pasto.',
+     auto:'O sistema controla UA por área e avisa quando passa da capacidade.'},
+    {t:'Suplementação', r:'Custo por cabeça por dia', tag:'diário',
+     quem:'Operador de campo', quanto:'Lançado por lote, igual ao confinamento, sem pesagem.',
+     crit:'Consumo estável. Queda de consumo indica pasto ruim ou doença.',
+     auto:'O custo de nutrição por cabeça e por dia é acumulado mês a mês.'},
+    {t:'Trocas de área', r:'Rotação de pasto', tag:'21 a 30 dias',
+     quem:'Marcos e vaqueiros', quanto:'Sem custo direto, mas muda a oferta de forragem.',
+     crit:'Sair antes de baixar a altura mínima do capim.',
+     auto:'A troca é registrada com data, origem e destino, e entra no histórico.'},
+    {t:'Sanidade', r:'Vacinação e controle', tag:'calendário',
+     quem:'Veterinário', quanto:'Conforme o calendário do órgão de defesa.',
+     crit:'Sem medicação de confinamento. Aqui é vacina e vermífugo de pasto.',
+     auto:'O sistema separa o que é permitido em cada tipo de lote.'},
+    {t:'Pesagem na venda', r:'Única pesagem do ciclo', tag:'saída',
+     quem:'Operador de balança', quanto:'Peso de saída e GTA de venda.',
+     crit:'Sem peso de entrada não existe GMD. O acompanhamento é de custo.',
+     auto:'O sistema não calcula GMD nem ganho em arroba em lote de pasto.'}
+  ]},
+  lic: { nome:'Homologações', cor:'#1F4E79', etapas:[
+    {t:'Cadastro e rebanho', r:'Órgão de defesa estadual', tag:'base de tudo',
+     quem:'Escritório da fazenda', quanto:'Cadastro gratuito. A GTA é que é cobrada por cabeça.',
+     crit:'Rebanho declarado e atualizado. Divergência trava GTA.',
+     auto:'O sistema compara o rebanho do app com o declarado e aponta diferença.'},
+    {t:'GTA', r:'Guia de trânsito', tag:'cada viagem',
+     quem:'Escritório', quanto:'R$ 4,41 por cabeça, em Sergipe.',
+     crit:'Emitida antes de cada movimentação, entrada ou saída.',
+     auto:'Cada pesagem de entrada ou saída pede a GTA correspondente.'},
+    {t:'SISBOV', r:'Rastreabilidade voluntária', tag:'se exportar',
+     quem:'Certificadora credenciada', quanto:'Adesão de R$ 1.500 a R$ 4.000, mais brinco e taxa por número.',
+     crit:'Obrigatório só para destino que exige rastreabilidade.',
+     auto:'O brinco individual no app já prepara o lote para esse caminho.'},
+    {t:'PNIB', r:'Identificação individual', tag:'até 2032',
+     quem:'MAPA e órgão estadual', quanto:'Brinco por animal, R$ 3 a R$ 7 o conjunto.',
+     crit:'Cronograma nacional. Sem brinco, não anda a partir de 2033.',
+     auto:'A ficha de pesagem com brinco já cria o histórico individual exigido.'},
+    {t:'CDL na ADEMA', r:'Confinamento e pastagem', tag:'antes de operar',
+     quem:'Titular e responsável técnico', quanto:'5 UFP por atividade, cerca de R$ 385 cada.',
+     crit:'Sete documentos, com ART no relatório e na planta.',
+     auto:'O sistema guarda os anexos por atividade e avisa o vencimento.'},
+    {t:'Fornecedor homologado', r:'Exigência do frigorífico', tag:'na venda',
+     quem:'Cliente e indústria', quanto:'Sem taxa. É auditoria de documentos e manejo.',
+     crit:'Sanidade, bem-estar e rastreabilidade comprovadas.',
+     auto:'O dossiê do lote sai pronto: pesagens, dieta, sanidade e GTA.'}
+  ]}
+};
+
+var atual='conf', sel=0;
+
+function wrap(s,max){ var w=s.split(' '),l=[],c=''; for(var i=0;i<w.length;i++){ if((c+' '+w[i]).trim().length>max){ l.push(c.trim()); c=w[i]; } else { c=(c+' '+w[i]).trim(); } } if(c)l.push(c); return l.slice(0,3); }
+
+function desenhar(){
+  var tr=TRILHAS[atual], n=tr.etapas.length, svg=document.getElementById('fluxo');
+  var larg = (svg.parentNode && svg.parentNode.clientWidth) || 900;
+  var vertical = larg < 760;
+  var out='<defs><marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="3.2" orient="auto"><path d="M0,0 L0,6.4 L10,3.2 z" fill="'+tr.cor+'"/></marker></defs>';
+  var pos=[], boxW, boxH, x0, h;
+
+  if(vertical){
+    boxW = Math.min(larg-16, 560); boxH = 104; var gapYv = 36; x0 = (larg-boxW)/2; h = n*boxH+(n-1)*gapYv+30;
+    svg.setAttribute('viewBox','0 0 '+larg+' '+h);
+    for(var i=0;i<n;i++) pos.push({x:x0, y:14+i*(boxH+gapYv)});
+    for(var i=0;i<n-1;i++){
+      var cx=pos[i].x+boxW/2;
+      out+='<line x1="'+cx+'" y1="'+(pos[i].y+boxH)+'" x2="'+cx+'" y2="'+(pos[i+1].y-9)+'" stroke="'+tr.cor+'" stroke-width="2.4" marker-end="url(#ar)" opacity=".6"/>';
+    }
+  } else {
+    var cols = n<=4 ? n : 4, gapX = 24, gapY = 54;
+    boxW = Math.min(260, Math.floor((1000-(cols-1)*gapX)/cols)); boxH = 122;
+    var totalW = cols*boxW+(cols-1)*gapX; x0 = (1000-totalW)/2;
+    var rows = Math.ceil(n/cols); h = rows*boxH+(rows-1)*gapY+34;
+    svg.setAttribute('viewBox','0 0 1000 '+h);
+    for(var i=0;i<n;i++){
+      var r=Math.floor(i/cols), c=i%cols;
+      if(r%2===1) c=cols-1-c;
+      pos.push({x:x0+c*(boxW+gapX), y:16+r*(boxH+gapY), c:c, r:r});
+    }
+    for(var i=0;i<n-1;i++){
+      var a=pos[i], b=pos[i+1];
+      if(a.r===b.r){
+        out+='<line x1="'+(a.x+boxW)+'" y1="'+(a.y+boxH/2)+'" x2="'+(b.x-9)+'" y2="'+(b.y+boxH/2)+'" stroke="'+tr.cor+'" stroke-width="2.4" marker-end="url(#ar)" opacity=".6"/>';
+      } else {
+        var mx=a.x+boxW/2, my=a.y+boxH+gapY/2;
+        out+='<path d="M'+mx+','+(a.y+boxH)+' L'+mx+','+my+' L'+(b.x+boxW/2)+','+my+' L'+(b.x+boxW/2)+','+(b.y-9)+'" fill="none" stroke="'+tr.cor+'" stroke-width="2.4" marker-end="url(#ar)" opacity=".6"/>';
+      }
+    }
+  }
+
+  var maxC = vertical ? Math.floor((boxW-70)/8.2) : 22;
+  tr.etapas.forEach(function(e,i){
+    var p=pos[i], on=(i===sel);
+    out+='<g class="no'+(on?' ativo':'')+'" data-i="'+i+'" tabindex="0" role="button">';
+    out+='<rect x="'+p.x+'" y="'+p.y+'" width="'+boxW+'" height="'+boxH+'" rx="14" fill="'+(on?tr.cor:'var(--card)')+'" stroke="'+tr.cor+'" stroke-width="'+(on?2.6:1.5)+'"/>';
+    out+='<circle cx="'+(p.x+26)+'" cy="'+(p.y+26)+'" r="13" fill="'+(on?'rgba(255,255,255,.24)':tr.cor)+'" opacity="'+(on?1:.16)+'"/>';
+    out+='<text x="'+(p.x+26)+'" y="'+(p.y+31)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+(on?'#fff':tr.cor)+'">'+(i+1)+'</text>';
+    wrap(e.t,maxC).slice(0,2).forEach(function(L,k){
+      out+='<text x="'+(p.x+50)+'" y="'+(p.y+30+k*19)+'" font-size="16" font-weight="700" fill="'+(on?'#fff':'var(--texto)')+'">'+L+'</text>';
+    });
+    out+='<text x="'+(p.x+18)+'" y="'+(p.y+boxH-28)+'" font-size="13" fill="'+(on?'rgba(255,255,255,.85)':'var(--fraco)')+'">'+e.r+'</text>';
+    out+='<text x="'+(p.x+18)+'" y="'+(p.y+boxH-9)+'" font-size="12.5" font-weight="700" fill="'+(on?'#fff':tr.cor)+'">'+e.tag+'</text>';
+    out+='</g>';
+  });
+  svg.innerHTML=out;
+  Array.prototype.forEach.call(svg.querySelectorAll('.no'),function(g){
+    function abrir(){ sel=+g.getAttribute('data-i'); desenhar(); detalhe(); }
+    g.addEventListener('click',abrir);
+    g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); abrir(); } });
+  });
+}
+
+function detalhe(){
+  var tr=TRILHAS[atual], e=tr.etapas[sel];
+  document.getElementById('det').innerHTML=
+    '<div class="et">'+tr.nome+' · etapa '+(sel+1)+' de '+tr.etapas.length+'</div>'+
+    '<h3>'+e.t+'</h3>'+
+    '<dl><dt>Quem faz</dt><dd>'+e.quem+'</dd>'+
+    '<dt>Quanto</dt><dd>'+e.quanto+'</dd>'+
+    '<dt>Critério</dt><dd>'+e.crit+'</dd>'+
+    '<dt>Automação</dt><dd>'+e.auto+'</dd></dl>'+
+    '<span class="tag" style="border-left:3px solid '+tr.cor+'">Prazo: '+e.tag+'</span>';
+}
+
+function tabela(){
+  var tr=TRILHAS[atual], tb=document.getElementById('tab');
+  document.getElementById('titTab').textContent='Etapas da trilha '+tr.nome.toLowerCase();
+  var h='<thead><tr><th>#</th><th>Etapa</th><th>Quem faz</th><th>Prazo</th></tr></thead><tbody>';
+  tr.etapas.forEach(function(e,i){
+    h+='<tr><td>'+(i+1)+'</td><td><b>'+e.t+'</b><br><span style="color:var(--fraco);font-size:12px">'+e.r+'</span></td><td>'+e.quem+'</td><td>'+e.tag+'</td></tr>';
+  });
+  tb.innerHTML=h+'</tbody>';
+}
+
+var AUTOS={
+  conf:[['Adaptação em 21 dias','Se o consumo não estabilizar na fase, o sistema segura a subida do concentrado.'],['Consumo e alerta','Se o consumo cair dois dias seguidos, o lote é marcado para inspeção.'],['Custo por arroba','Recalculado a cada pesagem, só com a janela que gerou o ganho.'],['Ponto de venda','Projeta o dia em que o ganho deixa de pagar a dieta.'],['Trava de sanidade','Bloqueia medicação de confinamento em lote de pasto.']],
+  pasto:[['Custo por cabeça/dia','Acumulado mês a mês, sem depender de pesagem.'],['Lotação','Compara UA do lote com a capacidade da área.'],['Rotação','Avisa quando o lote passa do tempo previsto na área.'],['Sem GMD','O sistema não calcula ganho onde não há peso de entrada.']],
+  lic:[['Vencimentos','Alerta de CDL, ART e calendário sanitário antes do prazo.'],['Divergência de rebanho','Compara o rebanho do app com o declarado no órgão.'],['Dossiê do lote','Monta pesagens, dieta, sanidade e GTA em um documento.'],['Anexos','Guarda CAR, planta e relatório técnico por atividade.']]
+};
+
+function autos(){
+  var box=document.getElementById('autos'), tr=TRILHAS[atual];
+  box.innerHTML=AUTOS[atual].map(function(a){
+    return '<div class="card"><span class="selo" style="background:'+tr.cor+'">automático</span><b>'+a[0]+'</b><p>'+a[1]+'</p></div>';
+  }).join('');
+}
+
+function trocar(t){
+  atual=t; sel=0;
+  Array.prototype.forEach.call(document.querySelectorAll('.trilha'),function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-t')===t?'true':'false');
+  });
+  desenhar(); detalhe(); tabela(); autos();
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.trilha'),function(b){
+  b.addEventListener('click',function(){ trocar(b.getAttribute('data-t')); });
+});
+
+document.getElementById('btnTema').addEventListener('click',function(){
+  var r=document.documentElement, esc=(r.getAttribute('data-tema')==='escuro');
+  r.setAttribute('data-tema', esc?'claro':'escuro');
+  this.textContent = esc?'Tema escuro':'Tema claro';
+  desenhar();
+});
+
+desenhar(); detalhe(); tabela(); autos();
+</script>
+</body>
+</html>
